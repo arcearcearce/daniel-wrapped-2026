@@ -463,7 +463,270 @@ p {
 </section>
 
 
-<!-- FRIEND SELECTION -->
+<!-- CINEMATIC LANDING PAGE -->
+
+<section class="screen active" id="landing">
+
+<style>
+#landing {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 20%, #54205e 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, #264c13 0%, transparent 40%),
+    #090909;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#landing .particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#landing .particle {
+  position: absolute;
+  bottom: -30px;
+  color: #c6ff00;
+  font-size: 18px;
+  animation: rise 8s linear infinite;
+  opacity: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  85% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+#landing .landing-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 950px;
+  animation: entrance 1.2s ease both;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#landing .eyebrow {
+  color: #c6ff00;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 28px;
+}
+
+#landing .hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 12vw, 125px);
+  font-weight: 900;
+  letter-spacing: -7px;
+  line-height: .9;
+}
+
+#landing .hero-title .line-one {
+  display: block;
+  color: white;
+}
+
+#landing .hero-title .line-two {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #c6ff00,
+    #ff4fa3,
+    #9b6dff,
+    #ff914d,
+    #c6ff00
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: colorflow 5s linear infinite;
+}
+
+@keyframes colorflow {
+  to { background-position: 300% center; }
+}
+
+#landing .hero-description {
+  color: #d0d0d0;
+  font-size: 17px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+
+#landing .hero-details {
+  margin-top: 20px;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+#landing .enter-button {
+  margin-top: 42px;
+  border: none;
+  border-radius: 50px;
+  padding: 19px 40px;
+  background: #c6ff00;
+  color: #101010;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 30px #c6ff0040;
+  transition: .3s;
+}
+
+#landing .enter-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 45px #c6ff0080;
+}
+
+#landing .music-hint {
+  margin-top: 18px;
+  color: #777;
+  font-size: 11px;
+}
+
+#landing .decor {
+  position: absolute;
+  font-size: 45px;
+  animation: floatDecor 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+#landing .d1 {
+  top: 17%;
+  left: 12%;
+  color: #c6ff00;
+}
+
+#landing .d2 {
+  bottom: 17%;
+  right: 13%;
+  color: #ff4fa3;
+  animation-delay: 1s;
+}
+
+#landing .d3 {
+  top: 20%;
+  right: 15%;
+  color: #ff914d;
+  animation-delay: 2s;
+}
+
+#landing .d4 {
+  bottom: 20%;
+  left: 15%;
+  color: #9b6dff;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatDecor {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-18px) rotate(20deg);
+  }
+}
+
+@media(max-width:600px) {
+  #landing .hero-title {
+    letter-spacing: -4px;
+  }
+
+  #landing .decor {
+    font-size: 25px;
+  }
+
+  #landing .hero-description {
+    font-size: 14px;
+  }
+}
+</style>
+
+<div class="particles" id="landingParticles"></div>
+
+<div class="decor d1">✦</div>
+<div class="decor d2">✧</div>
+<div class="decor d3">✷</div>
+<div class="decor d4">✦</div>
+
+<div class="landing-inner">
+
+  <div class="eyebrow">
+    THE YEAR-END EXPERIENCE · 2026
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line-one">YOUR 2026,</span>
+    <span class="line-two">REPLAYED.</span>
+  </h1>
+
+  <p class="hero-description">
+    Every laugh. Every plot twist.<br>
+    Every little moment worth remembering.
+  </p>
+
+  <div class="hero-details">
+    FOURTEEN FRIENDSHIPS · COUNTLESS MEMORIES
+  </div>
+
+  <button class="enter-button" onclick="enterExperience()">
+    LET'S REPLAY THE YEAR ↗
+  </button>
+
+  <div class="music-hint">
+    ♫ TURN UP THE VOLUME
+  </div>
+
+</div>
+
+<script>
+function enterExperience() {
+  if (typeof showSelection === "function") {
+    showSelection();
+  }
+}
+
+const particleContainer = document.getElementById("landingParticles");
+
+for (let i = 0; i < 22; i++) {
+  const particle = document.createElement("div");
+  particle.className = "particle";
+  particle.textContent = Math.random() > .5 ? "✦" : "✧";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDelay = Math.random() * 8 + "s";
+  particle.style.animationDuration = (6 + Math.random() * 6) + "s";
+  particleContainer.appendChild(particle);
+}
+</script>
+
+</section>
+  <!-- FRIEND SELECTION -->
 
 <section class="screen" id="selection">
   <div class="glow one"></div>
