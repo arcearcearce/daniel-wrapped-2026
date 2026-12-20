@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Wrapped 2026</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --green: #c6ff00;
+  --pink: #ff4fa3;
+  --purple: #9b6dff;
+  --orange: #ff914d;
+  --dark: #101010;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  padding: 35px 7%;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .35;
+  pointer-events: none;
+}
+
+.glow.one {
+  background: var(--pink);
+  top: -160px;
+  right: -100px;
+}
+
+.glow.two {
+  background: var(--green);
+  bottom: -200px;
+  left: -120px;
+}
+
+.tag {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+h1 {
+  font-size: clamp(55px, 11vw, 125px);
+}
+
+h2 {
+  font-size: clamp(42px, 8vw, 85px);
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.7;
+  color: #c9c9c9;
+  font-size: 16px;
+}
+
+.highlight {
+  color: var(--green);
+}
+
+.pink {
+  color: var(--pink);
+}
+
+.purple {
+  color: var(--purple);
+}
+
+.orange {
+  color: var(--orange);
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 50px;
+  background: var(--green);
+  color: black;
+  padding: 17px 28px;
+  font-size: 14px;
+  font-weight: 900;
+  margin-top: 30px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #555;
+}
+
+.small {
+  font-size: 12px;
+  color: #999;
+  margin-top: 15px;
+}
+
+/* LANDING */
+
+#landing {
+  background:
+    radial-gradient(circle at 80% 20%, #442047 0%, transparent 35%),
+    radial-gradient(circle at 10% 90%, #244000 0%, transparent 35%),
+    #101010;
+}
+
+.landing-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.landing-bottom {
+  margin-top: 45px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.star {
+  position: absolute;
+  font-size: 45px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.star.s1 { right: 12%; top: 23%; }
+.star.s2 { right: 25%; bottom: 20%; animation-delay: 1s; }
+.star.s3 { left: 12%; top: 18%; animation-delay: 2s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-20px) rotate(15deg); }
+}
+
+/* SELECTION */
+
+#selection {
+  background: linear-gradient(135deg, #171717, #25172b, #10200c);
+}
+
+.selection-header {
+  margin-bottom: 35px;
+}
+
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  position: relative;
+  z-index: 2;
+}
+
+.friend-card {
+  background: #ffffff10;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  padding: 24px 12px;
+  color: white;
+  text-align: left;
+  transition: .3s;
+  min-height: 100px;
+}
+
+.friend-card:hover {
+  background: var(--green);
+  color: black;
+  transform: translateY(-6px);
+}
+
+.friend-number {
+  font-size: 11px;
+  opacity: .6;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.friend-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* STORY */
+
+#story {
+  background:
+    radial-gradient(circle at 90% 10%, #382039, transparent 35%),
+    #101010;
+  padding: 25px 7%;
+}
+
+.story-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 2;
+}
+
+.story-top button {
+  background: transparent;
+  border: 1px solid #555;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 30px;
+}
+
+.progress-track {
+  height: 5px;
+  background: #ffffff25;
+  border-radius: 20px;
+  margin-bottom: 45px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  width: 0%;
+  transition: .4s;
+}
+
+.story-content {
+  max-width: 950px;
+  width: 100%;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story-content .description {
+  max-width: 650px;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.stat-card {
+  background: #ffffff10;
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid #ffffff15;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: clamp(35px, 6vw, 65px);
+  color: var(--green);
+  font-family: 'Space Grotesk';
+}
+
+.stat-card span {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.memory-card {
+  background: linear-gradient(135deg, #422044, #202020);
+  border-radius: 25px;
+  padding: 35px;
+  margin-top: 25px;
+  border: 1px solid #ffffff20;
+}
+
+.memory-card .emoji {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.animal {
+  font-size: 100px;
+  margin: 20px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.photo-placeholder {
+  background: #ffffff12;
+  border: 1px dashed #888;
+  border-radius: 18px;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  padding: 15px;
+}
+
+.letter {
+  background: #ffffff10;
+  padding: 30px;
+  border-radius: 20px;
+  border-left: 4px solid var(--pink);
+  margin-top: 25px;
+  max-width: 700px;
+  white-space: pre-line;
+}
+
+.story-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.story-bottom button {
+  border: none;
+  border-radius: 50px;
+  padding: 14px 25px;
+  font-weight: 900;
+}
+
+#previous {
+  background: #ffffff15;
+  color: white;
+}
+
+#next {
+  background: var(--green);
+  color: black;
+}
+
+@media(max-width: 700px) {
+  .friend-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .screen {
+    padding: 30px 6%;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .story-top {
+    margin-bottom: 25px;
+  }
+
+  .story-bottom {
+    margin-top: 30px;
+  }
+}
+
+@media(max-width: 380px) {
+  .friend-name { font-size: 14px; }
+  .friend-card { padding: 18px 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+
+<section class="screen active" id="landing">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="star s1">✦</div>
+  <div class="star s2">✧</div>
+  <div class="star s3">✦</div>
+
+  <div class="landing-content">
+    <div class="tag">THE YEAR-END EXPERIENCE · 2026</div>
+
+    <h1>
+      FRIENDSHIP<br>
+      <span class="highlight">WRAPPED.</span>
+    </h1>
+
+    <p style="margin-top:25px;max-width:550px">
+      Every laugh. Every plot twist. Every little moment.
+      A year worth remembering, one friendship at a time.
+    </p>
+
+    <div class="landing-bottom">
+      <button class="btn" onclick="showSelection()">
+        REVISIT YOUR 2026 ↗
+      </button>
+    </div>
+
+    <p class="small">A little Christmas gift, made with love.</p>
+  </div>
+</section>
+
+
+<!-- FRIEND SELECTION -->
+
+<section class="screen" id="selection">
+  <div class="glow one"></div>
+
+  <div class="selection-header">
+    <div class="tag">YOUR PEOPLE. YOUR STORIES.</div>
+    <h2>WHO ARE <span class="highlight">YOU?</span></h2>
+    <p>Select your name to begin your own 2026 replay.</p>
+  </div>
+
+  <div class="friend-grid" id="friendGrid"></div>
+
+  <button class="btn secondary" onclick="goHome()" style="align-self:flex-start">
+    ← BACK TO HOME
+  </button>
+</section>
+
+
+<!-- PERSONALIZED STORY -->
+
+<section class="screen" id="story">
+
+  <div class="story-top">
+    <div>
+      <div class="tag" style="margin-bottom:5px">FRIENDSHIP WRAPPED 2026</div>
+      <strong id="currentFriend">YOUR STORY</strong>
+    </div>
+
+    <button onclick="showSelection()">✕ EXIT</button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div class="story-content" id="storyContent"></div>
+
+  <div class="story-bottom">
+    <button id="previous" onclick="changeSlide(-1)">← PREVIOUS</button>
+    <span id="slideNumber" class="small"></span>
+    <button id="next" onclick="changeSlide(1)">NEXT →</button>
+  </div>
+
+</section>
+
+
+<script>
+
+const friends = [
+  "MALCOLM",
+  "MIGUEL",
+  "ERIKA",
+  "KHAYLE",
+  "SHARRAYNE",
+  "MESIAHN",
+  "HANS",
+  "HANNAH",
+  "AECHMEA",
+  "AMARIAH",
+  "EDD",
+  "KENRIGNE",
+  "GRAXELLE",
+  "KEZIA"
+];
+
+let selectedFriend = "";
+let currentSlide = 0;
+
+const slides = [
+
+  {
+    title: "A STORY WORTH TELLING.",
+    label: "01 · INTRODUCTION",
+    content: f => `
+      <h2>HEY,<br><span class="highlight">${f}!</span></h2>
+      <p class="description">
+        Before we turn the page to another year,
+        let's take a moment to revisit the little
+        things that made this year memorable.
+        This one is for you.
+      </p>
+    `
+  },
+
+  {
+    title: "THE NUMBERS.",
+    label: "02 · STATISTICS",
+    content: f => `
+      <h2>YOUR YEAR<br>IN <span class="highlight">NUMBERS.</span></h2>
+      <p>Some numbers tell stories, too.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <strong>—</strong>
+          <span>Memories made</span>
+        </div>
+        <div class="stat-card">
+          <strong>—</strong>
+          <span>Inside jokes</span>
+        </div>
+        <div class="stat-card">
+          <strong>—</strong>
+          <span>Unforgettable moments</span>
+        </div>
+        <div class="stat-card">
+          <strong>∞</strong>
+          <span>Reasons to appreciate you</span>
+        </div>
+      </div>
+    `
+  },
+
+  {
+    title: "THE MEMORIES.",
+    label: "03 · MEMORIES",
+    content: f => `
+      <h2>THE MOMENTS<br>WE <span class="pink">KEEP.</span></h2>
+      <p class="description">
+        Not every beautiful memory needs to be extraordinary.
+        Sometimes, the smallest moments become the ones
+        we remember the most.
+      </p>
+      <div class="memory-card">
+        <div class="emoji">📸</div>
+        <h3>Memory collection</h3>
+        <p>YOUR PERSONAL MEMORIES WILL APPEAR HERE.</p>
+      </div>
+    `
+  },
+
+  {
+    title: "THE FAVORITE.",
+    label: "04 · FAVORITE MEMORY",
+    content: f => `
+      <div class="tag">IF I COULD RELIVE ONE MOMENT...</div>
+      <h2>IT WOULD<br>BE <span class="orange">THIS.</span></h2>
+      <div class="memory-card">
+        <div class="emoji">⭐</div>
+        <h3>Your favorite memory</h3>
+        <p>A SPECIAL MEMORY WILL BE FEATURED HERE.</p>
+      </div>
+    `
+  },
+
+  {
+    title: "THE PERSONALITY.",
+    label: "05 · PERSONALITY",
+    content: f => `
+      <h2>YOUR<br><span class="purple">MAIN CHARACTER</span><br>ERA.</h2>
+      <div class="memory-card">
+        <h3>The one and only ${f}.</h3>
+        <p>
+          YOUR PERSONALITY DESCRIPTION WILL GO HERE.
+          Think of this as your official friendship
+          character profile.
+        </p>
+      </div>
+    `
+  },
+
+  {
+    title: "THE SPIRIT ANIMAL.",
+    label: "06 · SPIRIT ANIMAL",
+    content: f => `
+      <div class="tag">IF YOU WERE AN ANIMAL...</div>
+      <h2>YOU WOULD<br>BE A...</h2>
+      <div class="animal">🐾</div>
+      <h3 class="highlight">YOUR SPIRIT ANIMAL</h3>
+      <p class="description">
+        YOUR ANIMAL AND THE REASON IT REPRESENTS YOU
+        WILL BE REVEALED HERE.
+      </p>
+    `
+  },
+
+  {
+    title: "THE SOUNDTRACK.",
+    label: "07 · MUSIC",
+    content: f => `
+      <div class="tag">SOME SONGS JUST FEEL LIKE PEOPLE.</div>
+      <h2>YOUR YEAR<br>IN <span class="pink">MUSIC.</span></h2>
+      <div class="memory-card">
+        <div class="emoji">🎧</div>
+        <h3>Your friendship soundtrack</h3>
+        <p>YOUR SELECTED SONGS WILL APPEAR HERE.</p>
+      </div>
+    `
+  },
+
+  {
+    title: "THE GALLERY.",
+    label: "08 · GALLERY",
+    content: f => `
+      <h2>PROOF THAT<br>WE <span class="orange">WERE HERE.</span></h2>
+      <p>A collection of moments worth keeping.</p>
+      <div class="gallery">
+        <div class="photo-placeholder">📷<br>PHOTO 01</div>
+        <div class="photo-placeholder">📷<br>PHOTO 02</div>
+        <div class="photo-placeholder">📷<br>PHOTO 03</div>
+        <div class="photo-placeholder">📷<br>PHOTO 04</div>
+      </div>
+    `
+  },
+
+  {
+    title: "THE MOTTO.",
+    label: "09 · MOTTO",
+    content: f => `
+      <div class="tag">WORDS TO LIVE BY.</div>
+      <h2>YOUR<br><span class="highlight">PERSONAL</span><br>MOTTO.</h2>
+      <div class="memory-card">
+        <h3>"YOUR MOTTO WILL GO HERE."</h3>
+        <p>A FEW WORDS THAT PERFECTLY CAPTURE YOU.</p>
+      </div>
+    `
+  },
+
+  {
+    title: "THE LETTER.",
+    label: "10 · LETTER",
+    content: f => `
+      <div class="tag">A LITTLE SOMETHING FROM ME TO YOU.</div>
+      <h2>DEAR<br><span class="pink">${f},</span></h2>
+      <div class="letter">
+        Your personal Christmas letter will appear here.
+
+        This is where all the words that deserve
+        to be said, remembered, and kept will live.
+
+        With love,
+        Your friend.
+      </div>
+    `
+  },
+
+  {
+    title: "THE FINALE.",
+    label: "11 · END",
+    content: f => `
+      <div class="tag">UNTIL THE NEXT CHAPTER.</div>
+      <h2>THANK YOU<br>FOR BEING<br><span class="highlight">PART OF IT.</span></h2>
+      <p class="description">
+        The year may end, but the memories don't.
+        Here's to more laughter, more stories,
+        and more moments worth remembering.
+      </p>
+      <div class="animal">🎄</div>
+      <h3>MERRY CHRISTMAS, ${f}!</h3>
+      <p class="small">Made with love. Friendship Wrapped 2026.</p>
+      <button class="btn" onclick="showSelection()">
+        BACK TO FRIENDS ↗
+      </button>
+    `
+  }
+
+];
+
+function showSelection() {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("selection").classList.add("active");
+}
+
+function goHome() {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("landing").classList.add("active");
+}
+
+function startWrapped(friend) {
+  selectedFriend = friend;
+  currentSlide = 0;
+
+  document.getElementById("currentFriend").textContent = friend + "'S WRAPPED";
+
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("story").classList.add("active");
+
+  renderSlide();
+}
+
+function renderSlide() {
+  const slide = slides[currentSlide];
+
+  document.getElementById("storyContent").innerHTML = `
+    <div class="tag">${slide.label}</div>
+    ${slide.content(selectedFriend)}
+  `;
+
+  document.getElementById("progress").style.width =
+    ((currentSlide + 1) / slides.length * 100) + "%";
+
+  document.getElementById("slideNumber").textContent =
+    `${currentSlide + 1} / ${slides.length}`;
+
+  document.getElementById("previous").style.visibility =
+    currentSlide === 0 ? "hidden" : "visible";
+
+  document.getElementById("next").textContent =
+    currentSlide === slides.length - 1 ? "FINISH ↗" : "NEXT →";
+}
+
+function changeSlide(direction) {
+  currentSlide += direction;
+
+  if (currentSlide < 0) currentSlide = 0;
+
+  if (currentSlide >= slides.length) {
+    showSelection();
+    return;
+  }
+
+  renderSlide();
+}
+
+document.addEventListener("keydown", function(e) {
+  if (document.getElementById("story").classList.contains("active")) {
+    if (e.key === "ArrowRight") changeSlide(1);
+    if (e.key === "ArrowLeft") changeSlide(-1);
+  }
+});
+
+const grid = document.getElementById("friendGrid");
+
+friends.forEach((friend, index) => {
+  const card = document.createElement("button");
+  card.className = "friend-card";
+
+  card.innerHTML = `
+    <span class="friend-number">FRIEND NO. ${String(index + 1).padStart(2,"0")}</span>
+    <span class="friend-name">${friend} ↗</span>
+  `;
+
+  card.onclick = () => startWrapped(friend);
+
+  grid.appendChild(card);
+});
+
+</script>
+
+</body>
+</html>
