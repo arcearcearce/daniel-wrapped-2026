@@ -3,39 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>Friendship Wrapped 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--green:#c6ff00;--pink:#ff4fa3;--purple:#9b6dff;--orange:#ff914d;--dark:#101010}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--dark);color:white;font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer}
-.screen{min-height:100vh;display:none;padding:35px 7%;position:relative;overflow:hidden}.screen.active{display:flex;flex-direction:column;justify-content:center}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:900;line-height:.96;letter-spacing:-2px}h1{font-size:clamp(55px,11vw,125px)}h2{font-size:clamp(42px,8vw,85px);margin-bottom:25px}h3{font-size:28px}
-p{line-height:1.7;color:#c9c9c9;font-size:16px}.tag{color:var(--green);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--dark);color:white;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh;display:none;padding:35px 7%;position:relative;overflow:hidden}
+.screen.active{display:flex;flex-direction:column;justify-content:center}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:900;line-height:.96;letter-spacing:-2px}
+h1{font-size:clamp(55px,11vw,125px)}h2{font-size:clamp(42px,8vw,85px);margin-bottom:25px}h3{font-size:28px}
+p{line-height:1.7;color:#c9c9c9;font-size:16px}
+.tag{color:var(--green);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
 .highlight{color:var(--green)}.pink{color:var(--pink)}.purple{color:var(--purple)}.orange{color:var(--orange)}
-.btn{display:inline-block;border:0;border-radius:50px;background:var(--green);color:black;padding:17px 28px;font-size:14px;font-weight:900;margin-top:30px;transition:.25s}.btn:hover{transform:scale(1.04)}.btn.secondary{background:transparent;color:white;border:1px solid #555}.small{font-size:12px;color:#999;margin-top:15px}
-.glow{position:absolute;width:350px;height:350px;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}.glow.one{background:var(--pink);top:-160px;right:-100px}
+.btn{display:inline-block;border:0;border-radius:50px;background:var(--green);color:black;padding:17px 28px;font-size:14px;font-weight:900;margin-top:30px;transition:.25s}
+.btn:hover{transform:scale(1.04)}.btn.secondary{background:transparent;color:white;border:1px solid #555}
+.small{font-size:12px;color:#999;margin-top:15px}
+.glow{position:absolute;width:350px;height:350px;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+.glow.one{background:var(--pink);top:-160px;right:-100px}
 #landing{min-height:100vh;background:radial-gradient(circle at 15% 20%,#54205e 0%,transparent 35%),radial-gradient(circle at 85% 75%,#264c13 0%,transparent 40%),#090909;justify-content:center;align-items:center;text-align:center}
-#landing .particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}#landing .particle{position:absolute;bottom:-30px;color:var(--green);font-size:18px;animation:rise 9s linear infinite;opacity:0}
+#landing .particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#landing .particle{position:absolute;bottom:-30px;color:var(--green);font-size:18px;animation:rise 9s linear infinite;opacity:0}
 @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%,85%{opacity:.8}100%{transform:translateY(-110vh) rotate(300deg);opacity:0}}
-.landing-inner{position:relative;z-index:2;max-width:950px;animation:entrance 1.1s ease both}@keyframes entrance{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--green);letter-spacing:5px;font-size:12px;font-weight:900;margin-bottom:28px}.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(55px,12vw,125px);font-weight:900;letter-spacing:-6px;line-height:.9}
-.hero-title .line-one{display:block;color:white}.hero-title .line-two{display:block;background:linear-gradient(90deg,var(--green),var(--pink),var(--purple),var(--orange),var(--green));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:colorflow 5s linear infinite}
-@keyframes colorflow{to{background-position:300% center}}.hero-description{color:#d0d0d0;font-size:17px;margin-top:30px;line-height:1.8}.hero-details{margin-top:20px;color:#999;font-size:11px;letter-spacing:3px;font-weight:700}
-.enter-button{margin-top:38px;border:0;border-radius:50px;padding:19px 40px;background:var(--green);color:#101010;font-weight:900;font-size:14px;letter-spacing:1px;box-shadow:0 0 30px #c6ff0040;transition:.25s}.enter-button:hover{transform:scale(1.06);box-shadow:0 0 45px #c6ff0080}.music-hint{margin-top:18px;color:#888;font-size:11px}
-.decor{position:absolute;font-size:38px;animation:floatDecor 4s ease-in-out infinite;z-index:1}.d1{top:17%;left:12%;color:var(--green)}.d2{bottom:17%;right:13%;color:var(--pink);animation-delay:1s}.d3{top:20%;right:15%;color:var(--orange);animation-delay:2s}.d4{bottom:20%;left:15%;color:var(--purple);animation-delay:1.5s}
+.landing-inner{position:relative;z-index:2;max-width:950px;animation:entrance 1.1s ease both}
+@keyframes entrance{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--green);letter-spacing:5px;font-size:12px;font-weight:900;margin-bottom:28px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(55px,12vw,125px);font-weight:900;letter-spacing:-6px;line-height:.9}
+.hero-title .line-one{display:block;color:white}
+.hero-title .line-two{display:block;background:linear-gradient(90deg,var(--green),var(--pink),var(--purple),var(--orange),var(--green));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:colorflow 5s linear infinite}
+@keyframes colorflow{to{background-position:300% center}}
+.hero-description{color:#d0d0d0;font-size:17px;margin-top:30px;line-height:1.8}
+.hero-details{margin-top:20px;color:#999;font-size:11px;letter-spacing:3px;font-weight:700}
+.enter-button{margin-top:38px;border:0;border-radius:50px;padding:19px 40px;background:var(--green);color:#101010;font-weight:900;font-size:14px;letter-spacing:1px;box-shadow:0 0 30px #c6ff0040;transition:.25s}
+.enter-button:hover{transform:scale(1.06);box-shadow:0 0 45px #c6ff0080}
+.music-hint{margin-top:18px;color:#888;font-size:11px}
+.decor{position:absolute;font-size:38px;animation:floatDecor 4s ease-in-out infinite;z-index:1}
+.d1{top:17%;left:12%;color:var(--green)}.d2{bottom:17%;right:13%;color:var(--pink);animation-delay:1s}.d3{top:20%;right:15%;color:var(--orange);animation-delay:2s}.d4{bottom:20%;left:15%;color:var(--purple);animation-delay:1.5s}
 @keyframes floatDecor{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(20deg)}}
-#selection{background:linear-gradient(135deg,#171717,#25172b,#10200c)}.selection-header{margin-bottom:35px}
-.friend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;position:relative;z-index:2}.friend-card{background:#ffffff10;border:1px solid #ffffff20;border-radius:18px;padding:24px 12px;color:white;text-align:left;transition:.25s;min-height:100px}.friend-card:hover,.friend-card:focus{background:var(--green);color:black;transform:translateY(-5px)}
+#selection{background:linear-gradient(135deg,#171717,#25172b,#10200c)}
+.selection-header{margin-bottom:35px}
+.friend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;position:relative;z-index:2}
+.friend-card{background:#ffffff10;border:1px solid #ffffff20;border-radius:18px;padding:24px 12px;color:white;text-align:left;transition:.25s;min-height:100px}
+.friend-card:hover,.friend-card:focus{background:var(--green);color:black;transform:translateY(-5px)}
 .friend-number{font-size:11px;opacity:.6;display:block;margin-bottom:12px}.friend-name{font-size:16px;font-weight:900}
-#story{background:radial-gradient(circle at 90% 10%,#382039,transparent 35%),#101010;padding:25px 7%}.story-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px;position:relative;z-index:2}.story-top button{background:transparent;border:1px solid #555;color:white;padding:10px 17px;border-radius:30px}
-.progress-track{height:5px;background:#ffffff25;border-radius:20px;margin-bottom:45px;overflow:hidden}.progress-fill{height:100%;background:var(--green);width:0%;transition:.4s}
-.story-content{max-width:950px;width:100%;margin:auto;position:relative;z-index:2;animation:appear .45s ease}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.story-content .description{max-width:650px;margin-top:20px;font-size:18px}.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:35px}.stat-card{background:#ffffff10;border-radius:20px;padding:25px;border:1px solid #ffffff15}.stat-card strong{display:block;font-size:clamp(35px,6vw,65px);color:var(--green);font-family:'Space Grotesk'}.stat-card span{color:#bbb;font-size:13px}
-.memory-card{background:linear-gradient(135deg,#422044,#202020);border-radius:25px;padding:35px;margin-top:25px;border:1px solid #ffffff20}.memory-card .emoji{font-size:45px;margin-bottom:20px}.animal{font-size:100px;margin:20px 0}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}.photo-placeholder{background:#ffffff12;border:1px dashed #888;border-radius:18px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#aaa;font-size:13px;padding:15px}
+#story{background:radial-gradient(circle at 90% 10%,#382039,transparent 35%),#101010;padding:25px 7%}
+.story-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px;position:relative;z-index:2}
+.story-top button{background:transparent;border:1px solid #555;color:white;padding:10px 17px;border-radius:30px}
+.progress-track{height:5px;background:#ffffff25;border-radius:20px;margin-bottom:45px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);width:0%;transition:.4s}
+.story-content{max-width:950px;width:100%;margin:auto;position:relative;z-index:2;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.story-content .description{max-width:700px;margin-top:20px;font-size:18px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:35px}
+.stat-card{background:#ffffff10;border-radius:20px;padding:25px;border:1px solid #ffffff15}
+.stat-card strong{display:block;font-size:clamp(25px,4vw,48px);color:var(--green);font-family:'Space Grotesk';overflow-wrap:anywhere}
+.stat-card span{color:#bbb;font-size:13px}
+.memory-card{background:linear-gradient(135deg,#422044,#202020);border-radius:25px;padding:30px;margin-top:18px;border:1px solid #ffffff20}
+.memory-card .emoji{font-size:38px;margin-bottom:15px}
+.memory-card h3{font-size:clamp(19px,3vw,28px);margin-bottom:12px}
+.animal{font-size:100px;margin:20px 0}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.photo-placeholder{background:#ffffff12;border:1px dashed #888;border-radius:18px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#aaa;font-size:13px;padding:15px}
 .letter{background:#ffffff10;padding:30px;border-radius:20px;border-left:4px solid var(--pink);margin-top:25px;max-width:700px;white-space:pre-line}
-.story-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:15px;position:relative;z-index:2}.story-bottom button{border:0;border-radius:50px;padding:14px 25px;font-weight:900}#previous{background:#ffffff15;color:white}#next{background:var(--green);color:black}
-#musicControl{position:fixed;right:16px;bottom:16px;z-index:30;border:1px solid #ffffff35;border-radius:50px;background:#171717ed;color:white;padding:12px 16px;font-size:12px;font-weight:700;box-shadow:0 5px 25px #0008;display:none}#musicControl.visible{display:block}#musicStatus{color:var(--green);margin-left:5px}
+.story-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:15px;position:relative;z-index:2}
+.story-bottom button{border:0;border-radius:50px;padding:14px 25px;font-weight:900}
+#previous{background:#ffffff15;color:white}#next{background:var(--green);color:black}
+#musicControl{position:fixed;right:16px;bottom:16px;z-index:30;border:1px solid #ffffff35;border-radius:50px;background:#171717ed;color:white;padding:12px 16px;font-size:12px;font-weight:700;box-shadow:0 5px 25px #0008;display:none}
+#musicControl.visible{display:block}#musicStatus{color:var(--green);margin-left:5px}
+.music-note{font-size:12px;color:#aaa;margin-top:15px}
+.copyright-note{font-size:11px;color:#858585;line-height:1.6;margin-top:20px;max-width:700px}
 @media(max-width:700px){.friend-grid{grid-template-columns:repeat(2,1fr)}.screen{padding:30px 6%}.stat-grid{grid-template-columns:1fr 1fr}.story-top{margin-bottom:25px}.story-bottom{margin-top:30px}}
 @media(max-width:420px){.friend-name{font-size:14px}.friend-card{padding:18px 10px}.hero-title{letter-spacing:-4px}.decor{font-size:25px}.hero-description{font-size:14px}.story-bottom button{padding:12px 16px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -50,46 +88,306 @@ p{line-height:1.7;color:#c9c9c9;font-size:16px}.tag{color:var(--green);font-size
 <div class="landing-inner"><div class="eyebrow">THE YEAR-END EXPERIENCE · 2026</div>
 <h1 class="hero-title"><span class="line-one">YOUR 2026,</span><span class="line-two">REPLAYED.</span></h1>
 <p class="hero-description">Every laugh. Every plot twist.<br>Every little moment worth remembering.</p>
-<div class="hero-details">FOURTEEN FRIENDSHIPS · COUNTLESS MEMORIES</div>
+<div class="hero-details">EIGHTEEN FRIENDSHIPS · COUNTLESS MEMORIES</div>
 <button class="enter-button" onclick="enterExperience()">LET'S REPLAY THE YEAR ↗</button>
 <div class="music-hint">♫ TAP TO ENTER &amp; START THE MUSIC</div></div></section>
 
-<section class="screen" id="selection"><div class="glow one"></div><div class="selection-header"><div class="tag">YOUR PEOPLE. YOUR STORIES.</div><h2>WHO ARE <span class="highlight">YOU?</span></h2><p>Select your name to begin your own 2026 replay.</p></div><div class="friend-grid" id="friendGrid"></div><button class="btn secondary" onclick="goHome()" style="align-self:flex-start">← BACK TO HOME</button></section>
+<section class="screen" id="selection">
+<div class="glow one"></div><div class="selection-header"><div class="tag">YOUR PEOPLE. YOUR STORIES.</div><h2>WHO ARE <span class="highlight">YOU?</span></h2><p>Select your name to begin your own 2026 replay.</p></div>
+<div class="friend-grid" id="friendGrid"></div><button class="btn secondary" onclick="goHome()" style="align-self:flex-start">← BACK TO HOME</button>
+</section>
 
-<section class="screen" id="story"><div class="story-top"><div><div class="tag" style="margin-bottom:5px">FRIENDSHIP WRAPPED 2026</div><strong id="currentFriend">YOUR STORY</strong></div><button onclick="showSelection()">✕ EXIT</button></div>
+<section class="screen" id="story">
+<div class="story-top"><div><div class="tag" style="margin-bottom:5px">FRIENDSHIP WRAPPED 2026</div><strong id="currentFriend">YOUR STORY</strong></div><button onclick="showSelection()">✕ EXIT</button></div>
 <div class="progress-track"><div class="progress-fill" id="progress"></div></div><div class="story-content" id="storyContent"></div>
-<div class="story-bottom"><button id="previous" onclick="changeSlide(-1)">← PREVIOUS</button><span id="slideNumber" class="small"></span><button id="next" onclick="changeSlide(1)">NEXT →</button></div></section>
+<div class="story-bottom"><button id="previous" onclick="changeSlide(-1)">← PREVIOUS</button><span id="slideNumber" class="small"></span><button id="next" onclick="changeSlide(1)">NEXT →</button></div>
+</section>
 
 <script>
-const friends=["MALCOLM","MIGUEL","ERIKA","KHAYLE","SHARRAYNE","MESIAHN","HANS","HANNAH","AECHMEA","AMARIAH","EDD","KENRIGNE","GRAXELLE","KEZIA"];
+/*
+  MUSIC SETUP:
+  - Landing music: atlasaudio-upbeat-christmas-621615.mp3 (already uploaded to repository root).
+  - To add a friend's dedicated track, upload their audio file to the repository root
+    and enter its exact filename in that friend's musicFile field below.
+  - The dedicated track begins on the MUSIC slide and loops through the END slide.
+  - Leave musicFile blank until a suitable, authorized audio file is ready.
+*/
+const profiles = {
+"MALCOLM": {
+words:["Loyal","Uplifting","Supportive"],
+introTitle:"MORE THAN A FRIEND.",
+intro:"Somewhere along the way, friendship became something more. In 2026, Malcolm was no longer just someone who shared memories with us. He became someone who belonged in them. His brotherly nature found its way into our home, until my family no longer saw him as just a friend, but as one of their own. We didn't just gain a friend. We gained another member of the family.",
+memories:[
+["🎂","THE FIRST TO SHOW UP","He was the first person to attend my birthday celebration. A simple gesture, perhaps, but one that made the day a little more special."],
+["🧭","TWO AGAINST THE WORLD","Our duo run during the SLU enrollment and entrance examination. Between unfamiliar places, anticipation, and a new chapter, we had each other."],
+["🫂","THE ONE TIME WE WERE COMPLETE","His birthday was the only time our entire friend group was complete this year. A rare moment with everyone in one place."]
+],
+favoriteTitle:"OUR LITTLE ADVENTURE",favorite:"Out of everything this year had to offer, perhaps my favorite was our duo run during the SLU enrollment and entrance examination. It wasn't the grandest adventure, but there was something special about having a memory that was entirely ours. For once, it wasn't about the family, the friend group, or everyone else. It was simply Malcolm and me, navigating unfamiliar beginnings together.",
+personalityTitle:"THE LOVERBOY",personality:"A loyal, uplifting, and supportive friend who somehow became a brother. And, of course, the certified lover boy currently in his entertaining era.",
+animal:"🐬",animalName:"DOLPHIN",animalText:"Passionate, loyal, easygoing, and free. Playful by nature, devoted by choice, and always drawn toward the freedom to be himself.",
+song:"Undecided",musicFile:"",gallery:["SLU adventure","Birthday","The duo","More 2026 memories"],motto:"A lover at heart, a brother by choice.",mottoText:"Romance in his heart, loyalty in his soul.",letter:"Your own letter will be added here.",endTitle:"SAME PEOPLE, MORE MEMORIES.",end:"Another year will come, bringing new places, different chapters, and countless memories yet to be made. But wherever life takes us, I hope you never forget that you have a place here.\n\nYou came into this year as a friend, but somewhere along the way, you became family. And that is something no passing year could ever change.\n\nSee you in the next chapter, brother.",endTag:"SEE YOU IN THE NEXT CHAPTER, BROTHER."
+},
+"MIGUEL": {
+words:["Joker","Always there","Friendly"],
+introTitle:"THE FRIEND WHO MAKES IT LIGHTER.",intro:"A friend who brings humor into the room, makes people feel welcome, and shows up when it matters. 2026 gave us plenty of reasons to laugh, but it also gave us moments that showed how dependable Miguel can be.",
+memories:[
+["🪩","PROM NIGHT","The three of us—Miguel, Vlad, and me—dancing, eating, and spending the night together. Even with the way things eventually went, the memory of sharing that night remains part of our year."],
+["🤝","A PLUS-ONE WHEN I NEEDED ONE","When I felt left out by the crowd, Miguel accompanied me to my cousin's debut. His company made an unfamiliar and uncomfortable situation easier."],
+["🍔","THE HUNGRY DAY RESCUE","He treated me to food when I was really hungry. Sometimes friendship looks like a meal arriving at exactly the right time."]
+],
+favoriteTitle:"A FRIEND WHO SHOWED UP",favorite:"My favorite was when Miguel accompanied me to my cousin's debut. I was feeling left out, and he chose to be there with me. It may have seemed like a small thing, but having someone beside me made all the difference.",
+personalityTitle:"THE COMEDIAN IN HIS LOVERBOY ERA",personality:"A natural joker with a friendly presence and a dependable side. He can make people laugh while still being the person who shows up when it counts.",
+animal:"🐙",animalName:"OCTOPUS",animalText:"Eight arms, countless jokes, and apparently too many romantic interests. Clever, adaptable, and always finding another way to keep things interesting.",
+song:"Undecided",musicFile:"",gallery:["Prom night","Cousin's debut","The food treat"],motto:"A walking punchline with a surprisingly dependable heart.",mottoText:"Funny by nature, dependable when it matters.",letter:"Your own letter will be added here.",endTitle:"LIFE IS LIGHTER WITH YOU AROUND.",end:"Some people make life easier simply by being around. Thank you for the laughter, the company, and the moments when you made sure I didn't have to face things alone. I hope you never underestimate how much lighter you make the days of the people around you."
+},
+"ERIKA": {
+words:["Vocal","Caring","Headstrong"],introTitle:"THE SASS WITH A BACKBONE.",intro:"Erika has never been someone who needs to shrink herself to make others comfortable. She cares deeply, speaks her mind, and stands firm in what she believes. This year gave us moments that showed both her strength and her vulnerability.",
+memories:[
+["🕷️","SPIDER-MAN: BRAND NEW DAY","Watching Spider-Man: Brand New Day together—a shared movie moment worth keeping."],
+["🔥","THE CONFRONTATION","A moment when Erika stood her ground. What stayed with me was not simply the confrontation, but the vulnerability and honesty of who she was in that moment."],
+["⛰️","MT. YANGBEW","A trip to Mt. Yangbew and another memory added to our year."]
+],
+favoriteTitle:"THE MOMENT SHE WAS HERSELF",favorite:"My favorite was her confrontation with Vlad. I appreciated seeing her vulnerability and who she was in that moment. It was a reminder that strength does not mean never being vulnerable.",
+personalityTitle:"THE SASS WITH A BACKBONE",personality:"Vocal, caring, and headstrong. She knows what she believes in, is not afraid to say it, and still has a heart that cares deeply.",
+animal:"🐈",animalName:"CAT",animalText:"Independent, unapologetically opinionated, affectionate on her own terms, and never afraid to show her claws when necessary.",
+song:"Undecided",musicFile:"",gallery:["Movie date","Confrontation day","Mt. Yangbew"],motto:"Fierce in her convictions, gentle in her affections.",mottoText:"A strong spirit and a soft heart can exist together.",letter:"Your own letter will be added here.",endTitle:"NEVER TONE YOURSELF DOWN.",end:"May you always have the courage to remain unapologetically yourself. Your voice, your convictions, and the way you care are all parts of what make you who you are. Never feel that you have to become smaller to be understood or appreciated."
+},
+"KHAYLE": {
+words:["Calm","Random","Entertaining"],introTitle:"THE JACK OF ALL VIBES.",intro:"Some people have one setting. Khayle seems to have a whole collection. Calm when things get hectic, random when nobody expects it, and entertaining in ways that make ordinary moments memorable.",
+memories:[
+["🎓","MALCOLM'S GRADUATION","A shared moment during Malcolm's graduation."],
+["🥂","THE INUMAN","An evening together that became one of the year's memorable experiences."],
+["🚗","THE CAR RIDE","A simple ride that somehow became a favorite memory."]
+],
+favoriteTitle:"THE RIDE THAT STAYED",favorite:"My favorite was our car ride. Sometimes it is not the destination or the occasion that makes a memory special; it is the company and the little moments in between.",
+personalityTitle:"THE JACK OF ALL VIBES",personality:"Calm, random, and entertaining. He can adapt to different moods and situations without losing the ease that makes him himself.",
+animal:"🦫",animalName:"CAPYBARA",animalText:"Unbothered, adaptable, and somehow friends with everyone. A master of fitting into any environment while keeping his cool.",
+song:"Undecided",musicFile:"",gallery:["Malcolm's graduation","Inuman","Car ride"],motto:"Many sides, one authentic self.",mottoText:"Versatility is a strength; authenticity is the constant.",letter:"Your own letter will be added here.",endTitle:"KEEP EVERY SIDE OF YOU.",end:"Here's to the many sides of you—the calm, the random, and the endlessly entertaining. May you keep adapting to every new chapter without ever feeling pressured to become someone else."
+},
+"SHARRAYNE": {
+words:["Kind","Loud","Enthusiastic"],introTitle:"THE HUMAN HOTLINE.",intro:"Sharrayne is the kind of person whose energy is hard to miss and whose kindness makes people feel welcome. Whether through a spontaneous hangout or showing up when support is needed, she has a way of making her presence count.",
+memories:[
+["👋","THE FIRST INTERACTION","The beginning of the little moments and conversations that became part of the year."],
+["🏡","BALAI HANGOUTS","The occasional hangouts in Balai—ordinary moments made memorable by good company."],
+["🎤","SHOWING UP FOR ENTREPRENEURSHIP","Sharrayne attended my Entrep event, and that simple act of support meant a lot."]
+],
+favoriteTitle:"SHE SHOWED UP",favorite:"My favorite was when she attended my Entrep event. It meant something to have a friend show up and support something that mattered to me.",
+personalityTitle:"THE HUMAN HOTLINE",personality:"Kind, loud, and enthusiastic. The kind of friend whose energy arrives before she does, and whose heart is ready to answer when someone needs her.",
+animal:"🐶",animalName:"PUPPY",animalText:"Loud with excitement, overflowing with affection, endlessly enthusiastic, and always ready to run toward the people she loves.",
+song:"Undecided",musicFile:"",gallery:["First interaction","Balai hangouts","Entrep event"],motto:"A heart that answers even before the second ring.",mottoText:"Always ready to show up for the people she cares about.",letter:"Your own letter will be added here.",endTitle:"THANK YOU FOR SHOWING UP.",end:"Thank you for being the kind of friend who makes her presence felt and whose support does not go unnoticed. I hope life gives you the same kindness and enthusiasm that you so freely share with others."
+},
+"MESIAHN": {
+words:["Uplifting","Enthusiastic","Makulit"],introTitle:"THE CONSTANT CHEERLEADER.",intro:"Some people have a gift for making others feel lighter. Mesiahn brings enthusiasm, encouragement, and a kind of playful energy that stays with people. And because his birthday falls on Christmas Day, this replay comes with an extra reason to celebrate him.",
+memories:[
+["💘","THE THIRD WHEEL","Being the third wheel on his date—a funny little chapter in our friendship."],
+["📖","THE SLAMBOOK EFFORT","He made an effort for my slambook, and that effort meant more than he probably realized."],
+["🎮","DUO MOBILE LEGENDS","Our duo Mobile Legends games, complete with the teamwork, chaos, and laughs that come with them."]
+],
+favoriteTitle:"THE EFFORT THAT MEANT A LOT",favorite:"My favorite was the effort he put into my slambook. It was a small but thoughtful gesture that showed he cared enough to make time and contribute something personal.",
+personalityTitle:"THE CONSTANT CHEERLEADER",personality:"Uplifting, enthusiastic, and makulit. He is the kind of presence that encourages people, brings energy into a room, and makes ordinary days feel brighter.",
+animal:"🐕",animalName:"GOLDEN RETRIEVER",animalText:"Endlessly enthusiastic, ridiculously affectionate, naturally uplifting, and always ready to show up for the people he loves.",
+song:"Undecided",musicFile:"",gallery:["Third-wheel date","Slambook contribution","ML duo sessions"],motto:"The kind of presence that makes everything feel a little lighter.",mottoText:"A reminder that encouragement can change someone's day.",letter:"Your own birthday letter will be added here.",endTitle:"MAY LIFE BE KIND TO YOU.",end:"May life be as kind to you as you've always been to the people around you. You deserve the same happiness, encouragement, and warmth that you keep giving away.\n\nHappy birthday, Mesiahn. May your Christmas birthday be filled with the love you make others feel all year long.",endTag:"HAPPY BIRTHDAY, MESIAHN. MERRY CHRISTMAS!"
+},
+"HANS": {
+words:["Nonchalant","Always yes","Drunkard"],introTitle:"THE PHILOSOPHER AFTER HOURS.",intro:"Hans has a way of moving through life at his own pace—usually unbothered, often agreeable, and occasionally the reason a night becomes a story. But beneath that nonchalant exterior are conversations and moments worth remembering.",
+memories:[
+["🪒","THE MUSTACHE INCIDENT","The memorable occasion when he shaved his mustache."],
+["🍽️","THE UNEXPECTED LIBRE","He treated me to food while he was on his date—an unexpected treat that became part of our year."],
+["🌳","DEEP TALKS AT RIZAL PARK","Conversations at Rizal Park that turned an ordinary day into something worth remembering."]
+],
+favoriteTitle:"THE CONVERSATIONS THAT LINGER",favorite:"My favorite was our deep talks at Rizal Park. Beyond the jokes and spontaneous moments, those conversations gave our friendship a different kind of depth.",
+personalityTitle:"THE PHILOSOPHER AFTER HOURS",personality:"Nonchalant on the outside, thoughtful when the conversation gets real. He takes things as they come, says yes to the unexpected, and has a story for the next day.",
+animal:"🐢",animalName:"TURTLE",animalText:"Moves at his own pace, takes life as it comes, and carries a whole world of thoughts beneath that unbothered exterior.",
+song:"Don't Look Back in Anger — Oasis",musicFile:"",gallery:["Mustache-shaving incident","The date-day treat","Deep talks at Rizal Park"],motto:"Whatever happens, happens. We'll figure it out along the way.",mottoText:"A laid-back philosophy for an unpredictable life.",letter:"Your own letter will be added here.",endTitle:"HERE'S TO THE UNEXPECTED.",end:"Thank you for the spontaneous adventures, unexpected treats, ridiculous moments, and especially the conversations that made ordinary days memorable. May we have many more stories to look back on."
+},
+"HANNAH": {
+words:["Open","Interesting","Conversational"],introTitle:"THE OPEN BOOK.",intro:"Hannah has a way of making conversations feel easy and experiences feel more interesting. Her openness invites people in, and her willingness to share turns ordinary interactions into moments worth keeping.",
+memories:[
+["🎂","HER DEBUT","A celebration and a milestone shared during the year."],
+["🥂","INUMAN SA HOUSE NILA","An evening at her house that became a favorite memory."],
+["🪩","THE PROM","A night of celebration, company, and memories."]
+],
+favoriteTitle:"A NIGHT AT HER HOUSE",favorite:"My favorite was the inuman at her house. It was one of those moments where the setting mattered less than the people and the conversations that filled it.",
+personalityTitle:"THE OPEN BOOK",personality:"Open, interesting, and conversational. Someone who makes it easy to talk, share, and turn even a simple exchange into an engaging conversation.",
+animal:"🦦",animalName:"OTTER",animalText:"Naturally curious, effortlessly sociable, and always finding a way to make even the simplest moments more interesting.",
+song:"Undecided",musicFile:"",gallery:["Her debut","Inuman at her house","Prom"],motto:"Never lose the curiosity that makes the world interesting.",mottoText:"Stay open to people, stories, and all the little surprises of life.",letter:"Your own letter will be added here.",endTitle:"THANK YOU FOR THE CONVERSATIONS.",end:"Thank you for being easy to talk to, willing to share, and always bringing something interesting into the room. You make ordinary conversations memorable, and I hope you never lose that openness."
+},
+"AECHMEA": {
+words:["Elegant","Unbothered","Fierce"],introTitle:"THE PRETTY LITTLE MENACE.",intro:"Aechmea carries herself with elegance and a kind of confidence that does not need an announcement. She can be unbothered without being unkind, and fierce without losing her grace.",
+memories:[
+["📚","THE ACCOUNTANCY BOND","A shared bond through accountancy—the struggles, lessons, and little moments that made the subject more bearable."],
+["🎂","HER BIRTHDAY","A celebration of her and another memory added to the year."],
+["🎁","THE BIRTHDAY GIFT","The gift she gave me for my birthday—a thoughtful gesture worth remembering."]
+],
+favoriteTitle:"ACCOUNTANCY, BUT MAKE IT A BOND",favorite:"My favorite was the bond we built through accountancy. It was a shared experience that made the workload and the school days more memorable.",
+personalityTitle:"THE PRETTY LITTLE MENACE",personality:"Elegant, unbothered, and fierce. She carries herself with confidence and never needs to make a scene to make an impression.",
+animal:"🐈‍⬛",animalName:"BLACK PANTHER",animalText:"Graceful in every movement, fiercely independent, and never needing to make noise to command attention.",
+song:"Undecided",musicFile:"",gallery:["Accountancy bond","Her birthday","My birthday gift"],motto:"Too busy becoming to be bothered.",mottoText:"Keep growing; let the noise stay in the background.",letter:"Your own letter will be added here.",endTitle:"KEEP YOUR ELEGANCE AND YOUR EDGE.",end:"May you continue to move through life with the same grace, independence, and fierceness. Never feel the need to soften your ambition or apologize for the confidence you have earned."
+},
+"AMARIAH": {
+words:["Spontaneous","Expressive","Affectionate"],introTitle:"THE UNAPOLOGETIC EXPRESSIONIST.",intro:"Amariah brings color into the spaces she occupies. Spontaneous, expressive, and affectionate, she reminds people that life is not meant to be experienced quietly or halfway.",
+memories:[
+["🎓","RESEARCH COLLOQUIUM","A shared academic milestone and a moment that stood out in the year."],
+["🥂","THE INUMAN","An evening filled with shared company and memories."],
+["🍉","HWACHAE","The Hwachae experience—one more colorful chapter in our year."]
+],
+favoriteTitle:"THE RESEARCH COLLOQUIUM",favorite:"My favorite was the research colloquium. It was a meaningful shared experience and a moment that stood out among everything we did this year.",
+personalityTitle:"THE UNAPOLOGETIC EXPRESSIONIST",personality:"Spontaneous, expressive, and affectionate. She brings her whole self into every room and is never afraid to let people see her colors.",
+animal:"🦁",animalName:"LION",animalText:"Bold in her presence, expressive in her nature, and never afraid to let her colors roar.",
+song:"Undecided",musicFile:"",gallery:["Research colloquium","Inuman","Hwachae"],motto:"A heart too colorful to ever be kept quiet.",mottoText:"Let the world see every shade that makes you you.",letter:"Your own letter will be added here.",endTitle:"NEVER LOSE YOUR COLORS.",end:"May you always keep the courage to express yourself fully. Your boldness, affection, and willingness to live spontaneously are part of what makes you memorable. The world is better with all your colors in it."
+},
+"EDD": {
+words:["Go with the flow","Loving","Dedicated"],introTitle:"SOMEWHERE BETWEEN BOYHOOD AND BECOMING.",intro:"Edd is growing, learning, and figuring things out one chapter at a time. There is still a playful, boyish side, but this year also showed the person he is becoming: someone capable of love, dedication, and growth.",
+memories:[
+["🤝","HELPING TWO PEOPLE FIND THEIR WAY BACK","A moment when I helped Edd reconcile with her girlfriend. It was meaningful to be there while two people worked through something important."],
+["🍉","HWACHAE","The Hwachae experience and the shared work and memories around it."],
+["🫂","A DIFFICULT SEASON","A photo from around a difficult period in Edd's life—not the violence itself, but a reminder of the time and the care surrounding it."]
+],
+favoriteTitle:"BEING THERE WHEN IT MATTERED",favorite:"My favorite was helping Edd reconcile with her girlfriend. It was a moment when I could be there for someone I care about and help them work through something important.",
+personalityTitle:"SOMEWHERE BETWEEN BOYHOOD AND BECOMING",personality:"Go with the flow, loving, and dedicated. Still carrying a playful heart while gradually learning, maturing, and becoming more sure of the person she wants to be.",
+animal:"🐘",animalName:"ELEPHANT",animalText:"A gentle heart with a growing mind, carrying the lessons of yesterday while learning to become stronger with every step.",
+song:"Undecided",musicFile:"",gallery:["A reconciliation moment","Hwachae","A photo from that period"],motto:"May you never outgrow the heart that makes you who you are.",mottoText:"Growing up does not mean leaving your best parts behind.",letter:"Your own letter will be added here.",endTitle:"YOU'LL ALWAYS HAVE A PLACE HERE.",end:"No matter how much life changes or how much you grow, remember that you will always have a place among the people who care about you. Keep learning, keep becoming, and never think you have to figure everything out alone."
+},
+"KENRIGNE": {
+words:["Motherly","Fragile","Selfless"],introTitle:"THE MOTHER OF THE GROUP.",intro:"Kenrigne has a caring nature that often puts other people first. She looks after the people around her, checks whether everyone is alright, and offers a kind of comfort that can make a group feel more like home.",
+memories:[
+["🥂","HER DRUNK MOMENT","A memorable moment when she was drunk—one of those stories that became part of the year's shared memories."],
+["📖","THE BOOK GIFT","She treated me to a book, a thoughtful gesture that made this memory especially meaningful."],
+["📸","THE PICTORIAL","A pictorial and another moment captured together."]
+],
+favoriteTitle:"A GIFT THAT SPOKE VOLUMES",favorite:"My favorite was when she treated me to a book. It was thoughtful and personal, and it showed the kind of generosity that makes her so special.",
+personalityTitle:"THE MOTHER OF THE GROUP",personality:"Always making sure everyone is fed, cared for, and doing alright—even when she could use a little taking care of herself.",
+animal:"🐻",animalName:"MAMA BEAR",animalText:"Protective by nature, gentle at heart, and always ready to put her loved ones under the warmth of her care.",
+song:"Undecided",musicFile:"",gallery:["Her drunk moment","The book gift","Pictorial"],motto:"Never let the world take away the kindness you give so freely.",mottoText:"Keep your kindness, but remember to save some for yourself.",letter:"Your own letter will be added here.",endTitle:"YOU DESERVE TO BE CARED FOR, TOO.",end:"You do not always have to be the strong one or the person looking after everyone else. It is okay to lean on others, to rest, and to let someone take care of you for a change. The kindness you give deserves to find its way back to you."
+},
+"GRAXELLE": {
+words:["Brave","Wise","Unapologetic"],introTitle:"THE WOMAN WHO KNOWS HER WORTH.",intro:"Graxelle carries herself with conviction. She is brave enough to choose her own path, wise enough to learn from it, and unapologetic about becoming the person she wants to be.",
+memories:[
+["🎂","HER BIRTHDAY","A celebration and a memory shared with her."],
+["🎉","KEZIA'S BIRTHDAY","A shared celebration that became the favorite memory of the year."],
+["🫂","THE TRIPLETS","The moments shared as the triplets—memories that belong to a little corner of the year."]
+],
+favoriteTitle:"KEZIA'S BIRTHDAY",favorite:"My favorite was Kezia's birthday. It was a moment that brought us together and became one of the memories I would most want to revisit.",
+personalityTitle:"THE WOMAN WHO KNOWS HER WORTH",personality:"Brave, wise, and unapologetic. She knows what she brings to the table and does not need permission to become the person she is proud to be.",
+animal:"🐦‍⬛",animalName:"RAVEN",animalText:"Sharp-minded, fiercely independent, and never afraid to walk a path that others wouldn't dare take.",
+song:"Undecided",musicFile:"",gallery:["Her birthday","Kezia's birthday","Triplets"],motto:"Never apologize for becoming someone you're proud to be.",mottoText:"Growth is not something you need to explain away.",letter:"Your own letter will be added here.",endTitle:"THANK YOU FOR BEING PART OF THIS YEAR.",end:"Thank you for the memories, the shared celebrations, and the friendship that kept growing through the little moments. I hope you continue to choose yourself, trust your wisdom, and become everything you know you can be."
+},
+"KEZIA": {
+words:["My chika buddy","Giving","Compassionate"],introTitle:"THE HUMAN DIARY.",intro:"Some friendships make it easier to tell the truth, share the little details, and talk about absolutely anything. Kezia has been that kind of person—a generous, compassionate confidante and a keeper of stories.",
+memories:[
+["🎂","HER BIRTHDAY","A celebration and another memory added to our year."],
+["🍽️","THE SISIG RUN","A little food adventure and a moment worth remembering."],
+["🏃","OUR DUO RUN","A shared run and a memory that felt like it belonged to just the two of us."]
+],
+favoriteTitle:"JUST THE TWO OF US",favorite:"My favorite was our duo run. It was a moment that felt purely ours, a memory built around the two of us and the time we spent together.",
+personalityTitle:"THE HUMAN DIARY",personality:"A keeper of stories, a listener of hearts, and a trusted home for every little detail.",
+animal:"🦌",animalName:"DEER",animalText:"Gentle in her presence, generous in her heart, and always making others feel safe enough to be themselves.",
+song:"Undecided",musicFile:"",gallery:["Her birthday","Sisig run","Duo run"],motto:"Give kindness freely, but never forget to save some for yourself.",mottoText:"A compassionate heart deserves its own compassion, too.",letter:"Your own letter will be added here.",endTitle:"THANK YOU FOR BEING A SAFE PLACE.",end:"There is comfort in having someone you can tell almost anything to, without worrying about being judged. Thank you for being that kind of friend—the one who listens, understands, and keeps the little stories safe."
+},
+"ASHA": {
+words:["Bubbly","Attractive","Conversational"],introTitle:"THE ART OF BEING ALIVE.",intro:"Asha brings a lively, captivating energy into the room. She is bubbly, naturally charming, and easy to talk to. Her presence has a way of making ordinary moments feel a little more vibrant.",
+memories:[
+["🎂","MY BIRTHDAY","Asha was practically handing everything during my birthday—helping out, taking charge of little things, and making sure things kept moving. Her presence was more than attendance; she helped make the day happen."],
+["📸","THE PICTORIAL","A shared pictorial and a moment worth capturing."],
+["🪩","PROM","A night of celebration and another memory in our 2026 story."]
+],
+favoriteTitle:"THE ONE WHO HELPED MAKE IT HAPPEN",favorite:"My favorite was my birthday, especially because Asha was basically handing everything. She was involved in making things happen, and I appreciated having her there in such an active way.",
+personalityTitle:"THE ART OF BEING ALIVE",personality:"Bubbly, charming, and conversational. Asha brings color and movement into everyday life, making the ordinary feel worth celebrating.",
+animal:"🐼",animalName:"RED PANDA",animalText:"Playful, expressive, and naturally captivating. A little mischievous, endlessly charming, and capable of making even the simplest moments feel special.",
+song:"Undecided",musicFile:"",gallery:["My birthday","Pictorial","Prom"],motto:"Life is too beautiful to be lived quietly.",mottoText:"Live brightly, take up space, and let yourself be seen.",letter:"Your own letter will be added here.",endTitle:"KEEP BEING YOURSELF, LOUDLY AND BEAUTIFULLY.",end:"I hope you never feel the need to dim the things that make you you. Your confidence, charm, and vibrant personality deserve to be celebrated. Keep bringing your own kind of color into every room you enter."
+},
+"ANTON": {
+words:["Doesn't know sarcasm","Talkative","The calm to my chaos"],introTitle:"THE PEACE IN MY PANDEMONIUM.",intro:"Anton is talkative, occasionally misses the sarcasm, and somehow remains the calm to my chaos. Our personalities may work in completely different ways, but that contrast is part of what makes the friendship feel like ours.",
+memories:[
+["🪪","THE GREAT ID DISAPPEARANCE","The incident of Anton losing my ID—a moment that deserves its own investigation and will probably never be forgotten."],
+["🏮","LANTERN PARADE","A shared experience during the Lantern Parade, and the favorite memory from our year."],
+["🎤","CHILDREN'S GOT TALENT","Another event and another story added to the year."]
+],
+favoriteTitle:"THE LANTERN PARADE",favorite:"My favorite was the Lantern Parade. It stands out as one of the moments I would choose to revisit from our year together.",
+personalityTitle:"THE PEACE IN MY PANDEMONIUM",personality:"Unintentionally funny and quietly grounding. He may not always catch the sarcasm, but his calm presence balances my chaos in a way that feels uniquely ours.",
+animal:"🦥",animalName:"SLOTH",animalText:"Unhurried, laid-back, and perpetually unbothered. Takes life at his own pace, occasionally misses the joke, but somehow brings a sense of peace wherever he goes.",
+song:"Undecided",musicFile:"",gallery:["The Great ID Disappearance","Lantern Parade","Children's Got Talent"],motto:"Keep calm, miss the sarcasm, and carry on.",mottoText:"A steady pace and a good sense of humor can get you through a lot.",letter:"Your own letter will be added here.",endTitle:"DIFFERENT, BUT SOMEHOW IN SYNC.",end:"Our personalities may be opposites in more ways than one, but that is part of what makes this friendship special. Thank you for being the peace to my pandemonium, and for proving that people do not have to be alike to fit into each other's lives."
+},
+"NICOLE": {
+words:["Intelligent","Leader","Rant buddy"],introTitle:"THE CEO OF COMMON SENSE.",intro:"Nicole brings together a sharp mind, a natural ability to lead, and the rare comfort of someone you can rant to. She can take charge, think things through, and still make space for the conversations that friends need.",
+memories:[
+["🎄","CHRISTMAS PARTY","A festive memory and a moment shared during the year."],
+["🪑","TTHS SEATMATE BONDING","The everyday conversations and little moments that came with being seatmates at TTHS."],
+["🎭","VARIETY SHOW","A shared experience during the Variety Show—my favorite memory from our year."]
+],
+favoriteTitle:"THE VARIETY SHOW",favorite:"My favorite was the Variety Show. It became the memory I would most want to revisit from the moments we shared this year.",
+personalityTitle:"THE CEO OF COMMON SENSE",personality:"Intelligent, capable, and naturally decisive—with the added bonus of being a trusted rant buddy. She knows when to take charge and when to listen.",
+animal:"🐺",animalName:"WOLF",animalText:"Intelligent, strategic, and fiercely loyal. A natural leader who knows when to take charge and when to stand beside her pack.",
+song:"Undecided",musicFile:"",gallery:["Christmas Party","TTHS seatmate bonding","Variety Show"],motto:"Lead with purpose, think with clarity, and never silence your voice.",mottoText:"A sharp mind deserves a voice that is heard.",letter:"Your own letter will be added here.",endTitle:"NEVER DOUBT WHAT YOU BRING.",end:"Your intelligence, leadership, and ability to stand firmly in who you are deserve recognition. Keep trusting your judgment, keep speaking with purpose, and never underestimate the impact you can make."
+},
+"TYRA": {
+words:["Loud","Uplifting personality","Random"],introTitle:"THE LOUDEST KIND OF SUNSHINE.",intro:"Tyra is loud, uplifting, and wonderfully random. Her energy is impossible to miss, and she has a way of bringing laughter and brightness into ordinary school days and shared experiences.",
+memories:[
+["🌸","BOTANICAL GALA","A memorable occasion together and the favorite moment from our year."],
+["🪑","TTHS SEATMATE BONDING","The everyday conversations, little jokes, and moments that came with being seatmates."],
+["🍬","OUR GUMMY LUNCHES","Sweet little lunch breaks that made ordinary school days special."]
+],
+favoriteTitle:"BOTANICAL GALA",favorite:"My favorite was the Botanical Gala. It stands out as the moment I would most want to relive from our memories together this year.",
+personalityTitle:"THE LOUDEST KIND OF SUNSHINE",personality:"Loud, uplifting, and random. She brings warmth, laughter, and unpredictable energy wherever she goes—and never needs to quiet herself to be appreciated.",
+animal:"🐈",animalName:"ORANGE CAT",animalText:"Loud, unpredictable, endlessly entertaining, and operating on a wavelength only a few can understand. A walking bundle of chaos with a surprisingly warm heart.",
+song:"Undecided",musicFile:"",gallery:["Botanical Gala","TTHS seatmate bonding","Our gummy lunches"],motto:"Never apologize for being the brightest person in the room.",mottoText:"Take up space and let your personality shine.",letter:"Your own letter will be added here.",endTitle:"THANK YOU FOR THE SUNSHINE.",end:"Thank you for bringing laughter, positive energy, and so much life into my 2026. Your random moments and loud personality have made ordinary days brighter. I hope you never lose the spark that makes being around you so much fun."
+}
+};
+
+const friends = [
+"Aechmea", "Amariah", "Anton", "Asha", "Edd", "Erika",
+"Graxelle", "Hannah", "Hans", "Kenrigne", "Kezia", "Khayle",
+"Malcolm", "Mesiahn", "Miguel", "Nicole", "Sharrayne", "Tyra"
+];
 let selectedFriend="",currentSlide=0;
 const slides=[
-{label:"01 · INTRODUCTION",content:f=>f==="MALCOLM"?`<div class="tag">A YEAR OF BROTHERHOOD.</div><h2>MORE THAN<br>A <span class="highlight">FRIEND.</span></h2><p class="description">Somewhere along the way, friendship became something more. In 2026, Malcolm was no longer just someone who shared memories with us. He became someone who belonged in them. His brotherly nature found its way into our home, until my family no longer saw him as just a friend, but as one of their own. We didn't just gain a friend. We gained another member of the family.</p>`:`<h2>HEY,<br><span class="highlight">${f}!</span></h2><p class="description">Before we turn the page to another year, let's take a moment to revisit the little things that made this year memorable. This one is for you.`},
-{label:"02 · STATISTICS",content:f=>f==="MALCOLM"?`<h2>YOUR YEAR<br>IN <span class="highlight">REVIEW.</span></h2><p>Some titles are more memorable than numbers.</p><div class="stat-grid"><div class="stat-card"><strong>THE BROTHER</strong><span>Friendship status upgraded to family</span></div><div class="stat-card"><strong>LOVERBOY</strong><span>Currently in his entertaining era</span></div><div class="stat-card"><strong>SLU DUO</strong><span>One adventure that was entirely ours</span></div><div class="stat-card"><strong>🐬</strong><span>Free spirit, loyal heart</span></div></div>`:`<h2>YOUR YEAR<br>IN <span class="highlight">NUMBERS.</span></h2><p>Some numbers tell stories, too.</p><div class="stat-grid"><div class="stat-card"><strong>—</strong><span>Memories made</span></div><div class="stat-card"><strong>—</strong><span>Inside jokes</span></div><div class="stat-card"><strong>—</strong><span>Unforgettable moments</span></div><div class="stat-card"><strong>∞</strong><span>Reasons to appreciate you</span></div></div>`},
-{label:"03 · MEMORIES",content:f=>f==="MALCOLM"?`<h2>THE MOMENTS<br>WE <span class="pink">KEEP.</span></h2><p class="description">Three moments that made our 2026 a little more memorable.</p><div class="memory-card"><div class="emoji">🎂</div><h3>THE FIRST TO SHOW UP</h3><p>He was the first person to attend my birthday celebration. A simple gesture, perhaps, but one that made the day a little more special. It reminded me how much it means to have someone show up.</p></div><div class="memory-card"><div class="emoji">🧭</div><h3>TWO AGAINST THE WORLD</h3><p>Our duo run during the SLU enrollment and entrance examination. Between unfamiliar places, anticipation, and a new chapter, we had each other to make the experience a little less daunting.</p></div><div class="memory-card"><div class="emoji">🫂</div><h3>THE ONE TIME WE WERE COMPLETE</h3><p>His birthday was the only time our entire friend group was complete this year. With everyone gathered in one place, it reminded us how precious it is when all the people who matter find their way into the same room.</p></div>`:`<h2>THE MOMENTS<br>WE <span class="pink">KEEP.</span></h2><p class="description">Not every beautiful memory needs to be extraordinary. Sometimes, the smallest moments become the ones we remember the most.</p><div class="memory-card"><div class="emoji">📸</div><h3>Memory collection</h3><p>YOUR PERSONAL MEMORIES WILL APPEAR HERE.</p></div>`},
-{label:"04 · FAVORITE MEMORY",content:f=>f==="MALCOLM"?`<div class="tag">IF I COULD RELIVE ONE MOMENT...</div><h2>IT WOULD<br>BE <span class="orange">OURS.</span></h2><div class="memory-card"><div class="emoji">⭐</div><h3>OUR LITTLE ADVENTURE</h3><p>Out of everything this year had to offer, perhaps my favorite was our little duo run during the SLU enrollment and entrance examination. It wasn't necessarily the grandest adventure, nor was it an extraordinary occasion. But there was something special about having a memory that was entirely ours. For once, it wasn't about the family, the friend group, or everyone else. It was simply Malcolm and me, navigating unfamiliar beginnings together. Amidst all the memories we shared with everyone else, I got to have one that was just ours.</p></div>`:`<div class="tag">IF I COULD RELIVE ONE MOMENT...</div><h2>IT WOULD<br>BE <span class="orange">THIS.</span></h2><div class="memory-card"><div class="emoji">⭐</div><h3>Your favorite memory</h3><p>A SPECIAL MEMORY WILL BE FEATURED HERE.</p></div>`},
-{label:"05 · PERSONALITY",content:f=>f==="MALCOLM"?`<h2>YOUR<br><span class="purple">MAIN CHARACTER</span><br>ERA.</h2><div class="memory-card"><h3>LOYAL. UPLIFTING. SUPPORTIVE.</h3><p><strong class="highlight">LOYAL</strong> — The kind of person who stays, even when things get difficult.</p><p><strong class="pink">UPLIFTING</strong> — Someone who makes ordinary days feel a little brighter.</p><p><strong class="orange">SUPPORTIVE</strong> — A steady presence who reminds the people around him that they don't have to figure everything out alone.</p><p class="description">And, of course, the certified lover boy currently in his entertaining era. 💘</p></div>`:`<h2>YOUR<br><span class="purple">MAIN CHARACTER</span><br>ERA.</h2><div class="memory-card"><h3>The one and only ${f}.</h3><p>YOUR PERSONALITY DESCRIPTION WILL GO HERE. Think of this as your official friendship character profile.</p></div>`},
-{label:"06 · SPIRIT ANIMAL",content:f=>f==="MALCOLM"?`<div class="tag">IF YOU WERE AN ANIMAL...</div><h2>YOU WOULD<br>BE A...</h2><div class="animal">🐬</div><h3 class="highlight">THE DOLPHIN</h3><p class="description">A free spirit with a loyal heart. Passionate about the people and things he cares for, easygoing in the way he moves through life, and always drawn toward the freedom to be himself. Playful by nature, devoted by choice.</p>`:`<div class="tag">IF YOU WERE AN ANIMAL...</div><h2>YOU WOULD<br>BE A...</h2><div class="animal">🐾</div><h3 class="highlight">YOUR SPIRIT ANIMAL</h3><p class="description">YOUR ANIMAL AND THE REASON IT REPRESENTS YOU WILL BE REVEALED HERE.</p>`},
-{label:"07 · MUSIC",content:f=>f==="MALCOLM"?`<div class="tag">SOME SONGS JUST FEEL LIKE PEOPLE.</div><h2>YOUR YEAR<br>IN <span class="pink">MUSIC.</span></h2><div class="memory-card"><div class="emoji">🎧</div><h3>YOUR FRIENDSHIP SOUNDTRACK</h3><p>SONG TO BE CHOSEN.</p><p class="small">This track is waiting for the song that feels most like you and our 2026.</p></div>`:`<div class="tag">SOME SONGS JUST FEEL LIKE PEOPLE.</div><h2>YOUR YEAR<br>IN <span class="pink">MUSIC.</span></h2><div class="memory-card"><div class="emoji">🎧</div><h3>Your friendship soundtrack</h3><p>YOUR SELECTED SONGS WILL APPEAR HERE.</p></div>`},
-{label:"08 · GALLERY",content:f=>f==="MALCOLM"?`<h2>PROOF THAT<br>WE <span class="orange">WERE HERE.</span></h2><p>A collection of moments worth keeping.</p><div class="gallery"><div class="photo-placeholder">📷<br>SLU ADVENTURE</div><div class="photo-placeholder">📷<br>BIRTHDAY</div><div class="photo-placeholder">📷<br>THE DUO</div><div class="photo-placeholder">📷<br>MORE 2026 MEMORIES</div></div><p class="small">YOUR PHOTOS WILL BE ADDED HERE.</p>`:`<h2>PROOF THAT<br>WE <span class="orange">WERE HERE.</span></h2><p>A collection of moments worth keeping.</p><div class="gallery"><div class="photo-placeholder">📷<br>PHOTO 01</div><div class="photo-placeholder">📷<br>PHOTO 02</div><div class="photo-placeholder">📷<br>PHOTO 03</div><div class="photo-placeholder">📷<br>PHOTO 04</div></div>`},
-{label:"09 · MOTTO",content:f=>f==="MALCOLM"?`<div class="tag">WORDS TO LIVE BY.</div><h2>YOUR<br><span class="highlight">PERSONAL</span><br>MOTTO.</h2><div class="memory-card"><h3>"A LOVER AT HEART, A BROTHER BY CHOICE."</h3><p>Romance in his heart, loyalty in his soul.</p></div>`:`<div class="tag">WORDS TO LIVE BY.</div><h2>YOUR<br><span class="highlight">PERSONAL</span><br>MOTTO.</h2><div class="memory-card"><h3>"YOUR MOTTO WILL GO HERE."</h3><p>A few words that perfectly capture you.</p></div>`},
-{label:"10 · LETTER",content:f=>f==="MALCOLM"?`<div class="tag">A LITTLE SOMETHING FROM ME TO YOU.</div><h2>DEAR<br><span class="pink">${f},</span></h2><div class="letter">YOUR LETTER WILL GO HERE.</div><p class="small">This slide is reserved for your own words.</p>`:`<div class="tag">A LITTLE SOMETHING FROM ME TO YOU.</div><h2>DEAR<br><span class="pink">${f},</span></h2><div class="letter">Your personal Christmas letter will appear here.</div>`},
-{label:"11 · END",content:f=>f==="MALCOLM"?`<div class="tag">UNTIL THE NEXT CHAPTER.</div><h2>SAME PEOPLE,<br><span class="highlight">MORE MEMORIES.</span></h2><p class="description">Another year will come, bringing new places, different chapters, and countless memories yet to be made. But wherever life takes us, I hope you never forget that you have a place here.</p><p class="description">You came into this year as a friend, but somewhere along the way, you became family. And that is something no passing year could ever change.</p><div class="animal">❤️</div><h3>SEE YOU IN THE NEXT CHAPTER, BROTHER.</h3><p class="small">Merry Christmas, Malcolm. Made with love.</p><button class="btn" onclick="showSelection()">BACK TO FRIENDS ↗</button>`:`<div class="tag">UNTIL THE NEXT CHAPTER.</div><h2>THANK YOU<br>FOR BEING<br><span class="highlight">PART OF IT.</span></h2><p class="description">The year may end, but the memories don't. Here's to more laughter, more stories, and more moments worth remembering.</p><div class="animal">🎄</div><h3>MERRY CHRISTMAS, ${f}!</h3><p class="small">Made with love. Friendship Wrapped 2026.</p><button class="btn" onclick="showSelection()">BACK TO FRIENDS ↗</button>`}
+{label:"01 · INTRODUCTION",content:p=>`<div class="tag">A YEAR THAT HAD YOUR NAME ON IT.</div><h2>${p.introTitle}</h2><p class="description">${p.intro}</p><p class="small">THIS IS YOUR 2026, REPLAYED.</p>`},
+{label:"02 · STATISTICS",content:p=>`<h2>YOUR YEAR<br>IN <span class="highlight">THREE WORDS.</span></h2><p>Three little pieces of you that stood out this year.</p><div class="stat-grid">${p.words.map((w,i)=>`<div class="stat-card"><strong>${w}</strong><span>ONE OF YOUR DEFINING TRAITS</span></div>`).join("")}<div class="stat-card"><strong>∞</strong><span>Reasons this friendship made the year memorable</span></div></div>`},
+{label:"03 · MEMORIES",content:p=>`<h2>THE MOMENTS<br>WE <span class="pink">KEEP.</span></h2><p class="description">Three moments that found a place in our 2026.</p>${p.memories.map(m=>`<div class="memory-card"><div class="emoji">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join("")}`},
+{label:"04 · FAVORITE MEMORY",content:p=>`<div class="tag">IF I COULD RELIVE ONE MOMENT...</div><h2>IT WOULD<br>BE <span class="orange">THIS.</span></h2><div class="memory-card"><div class="emoji">⭐</div><h3>${p.favoriteTitle}</h3><p>${p.favorite}</p></div>`},
+{label:"05 · PERSONALITY",content:p=>`<h2>YOUR<br><span class="purple">MAIN CHARACTER</span><br>ERA.</h2><div class="memory-card"><div class="tag">OFFICIAL FRIENDSHIP ARCHETYPE</div><h3>${p.personalityTitle}</h3><p>${p.personality}</p></div>`},
+{label:"06 · SPIRIT ANIMAL",content:p=>`<div class="tag">IF YOU WERE AN ANIMAL...</div><h2>YOU WOULD<br>BE A...</h2><div class="animal">${p.animal}</div><h3 class="highlight">${p.animalName}</h3><p class="description">${p.animalText}</p>`},
+{label:"07 · MUSIC",content:p=>`<div class="tag">SOME SONGS JUST FEEL LIKE PEOPLE.</div><h2>YOUR YEAR<br>IN <span class="pink">MUSIC.</span></h2><div class="memory-card"><div class="emoji">🎧</div><h3>YOUR FRIENDSHIP SOUNDTRACK</h3><p>${p.song}</p><p class="music-note">${p.musicFile ? "Your dedicated track will play from this slide through the final slide." : "Your dedicated audio file is still to be added. The song choice can be updated later."}</p></div><p class="copyright-note">Music belongs to its respective copyright owners and rights holders. No ownership is claimed. This personal tribute is non-commercial; this notice does not replace permission or a licence where one is required.</p>`},
+{label:"08 · GALLERY",content:p=>`<h2>PROOF THAT<br>WE <span class="orange">WERE HERE.</span></h2><p>A collection of moments worth keeping.</p><div class="gallery">${p.gallery.map((g,i)=>`<div class="photo-placeholder">📷<br>${g.toUpperCase()}<br><span class="small">PHOTO ${String(i+1).padStart(2,"0")} · TO BE ADDED</span></div>`).join("")}</div>`},
+{label:"09 · MOTTO",content:p=>`<div class="tag">WORDS TO LIVE BY.</div><h2>YOUR<br><span class="highlight">PERSONAL</span><br>MOTTO.</h2><div class="memory-card"><h3>“${p.motto}”</h3><p>${p.mottoText}</p></div>`},
+{label:"10 · LETTER",content:p=>`<div class="tag">A LITTLE SOMETHING FROM ME TO YOU.</div><h2>DEAR<br><span class="pink">${selectedFriend},</span></h2><div class="letter">${p.letter}</div><p class="small">THIS SPACE IS RESERVED FOR YOUR PERSONAL LETTER.</p>`},
+{label:"11 · END",content:p=>`<div class="tag">UNTIL THE NEXT CHAPTER.</div><h2>${p.endTitle}</h2><p class="description">${p.end.replace(/\n/g,"<br><br>")}</p><div class="animal">❤️</div><h3>${p.endTag || "MERRY CHRISTMAS, "+selectedFriend+"!"}</h3><p class="small">MADE WITH LOVE · FRIENDSHIP WRAPPED 2026</p><button class="btn" onclick="showSelection()">BACK TO FRIENDS ↗</button>`}
 ];
 
 const audio=document.getElementById("backgroundMusic"),musicControl=document.getElementById("musicControl"),musicStatus=document.getElementById("musicStatus");
+const landingTrack="atlasaudio-upbeat-christmas-621615.mp3";
+let currentAudioMode="landing";
 function updateMusicUI(on){musicStatus.textContent=on?"ON":"OFF";musicControl.classList.add("visible");musicControl.setAttribute("aria-label",on?"Pause background music":"Play background music")}
-async function startMusic(){musicControl.classList.add("visible");try{await audio.play();updateMusicUI(true)}catch(e){musicStatus.textContent="TAP"}}
-function toggleMusic(){if(audio.paused){audio.play().then(()=>updateMusicUI(true)).catch(()=>musicStatus.textContent="TAP")}else{audio.pause();updateMusicUI(false)}}
-function enterExperience(){startMusic();showSelection()}
-function showSelection(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("selection").classList.add("active")}
-function goHome(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("landing").classList.add("active")}
+async function playAudio(){try{await audio.play();updateMusicUI(true)}catch(e){musicStatus.textContent="TAP";musicControl.classList.add("visible")}}
+function toggleMusic(){if(audio.paused){playAudio()}else{audio.pause();updateMusicUI(false)}}
+function setTrack(src,mode){if(!src)return;const wasPlaying=!audio.paused;const current=audio.getAttribute("src");if(current!==src){audio.pause();audio.setAttribute("src",src);audio.load()}currentAudioMode=mode;if(wasPlaying)playAudio()}
+function restoreLandingTrack(){if(currentAudioMode!=="landing"){setTrack(landingTrack,"landing")}}
+function enterExperience(){playAudio();showSelection()}
+function showSelection(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("selection").classList.add("active");restoreLandingTrack()}
+function goHome(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("landing").classList.add("active");restoreLandingTrack()}
 function startWrapped(friend){selectedFriend=friend;currentSlide=0;document.getElementById("currentFriend").textContent=friend+"'S WRAPPED";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("story").classList.add("active");renderSlide()}
-function renderSlide(){const slide=slides[currentSlide],content=document.getElementById("storyContent");content.innerHTML=`<div class="tag">${slide.label}</div>${slide.content(selectedFriend)}`;content.style.animation="none";void content.offsetWidth;content.style.animation="";document.getElementById("progress").style.width=((currentSlide+1)/slides.length*100)+"%";document.getElementById("slideNumber").textContent=`${currentSlide+1} / ${slides.length}`;document.getElementById("previous").style.visibility=currentSlide===0?"hidden":"visible";document.getElementById("next").textContent=currentSlide===slides.length-1?"FINISH ↗":"NEXT →";window.scrollTo({top:0,behavior:"smooth"})}
-function changeSlide(direction){currentSlide+=direction;if(currentSlide<0)currentSlide=0;if(currentSlide>=slides.length){showSelection();return}renderSlide()}
+function renderSlide(){
+ const p=profiles[selectedFriend],slide=slides[currentSlide],content=document.getElementById("storyContent");
+ if(currentSlide===6 && p.musicFile){setTrack(p.musicFile,"friend");if(audio.paused)playAudio()}
+ content.innerHTML=`<div class="tag">${slide.label}</div>${slide.content(p)}`;
+ content.style.animation="none";void content.offsetWidth;content.style.animation="";
+ document.getElementById("progress").style.width=((currentSlide+1)/slides.length*100)+"%";
+ document.getElementById("slideNumber").textContent=`${currentSlide+1} / ${slides.length}`;
+ document.getElementById("previous").style.visibility=currentSlide===0?"hidden":"visible";
+ document.getElementById("next").textContent=currentSlide===slides.length-1?"FINISH ↗":"NEXT →";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function changeSlide(direction){
+ currentSlide+=direction;
+ if(currentSlide<0)currentSlide=0;
+ if(currentSlide>=slides.length){showSelection();return}
+ renderSlide();
+}
 document.addEventListener("keydown",e=>{if(document.getElementById("story").classList.contains("active")){if(e.key==="ArrowRight")changeSlide(1);if(e.key==="ArrowLeft")changeSlide(-1)}});
-const grid=document.getElementById("friendGrid");friends.forEach((friend,index)=>{const card=document.createElement("button");card.className="friend-card";card.innerHTML=`<span class="friend-number">FRIEND NO. ${String(index+1).padStart(2,"0")}</span><span class="friend-name">${friend} ↗</span>`;card.onclick=()=>startWrapped(friend);grid.appendChild(card)});
-const particleContainer=document.getElementById("landingParticles");for(let i=0;i<22;i++){const particle=document.createElement("div");particle.className="particle";particle.textContent=Math.random()>.5?"✦":"✧";particle.style.left=Math.random()*100+"%";particle.style.animationDelay=Math.random()*8+"s";particle.style.animationDuration=(6+Math.random()*6)+"s";particleContainer.appendChild(particle)}
+const grid=document.getElementById("friendGrid");
+friends.forEach((friend,index)=>{const card=document.createElement("button");card.className="friend-card";card.innerHTML=`<span class="friend-number">FRIEND NO. ${String(index+1).padStart(2,"0")}</span><span class="friend-name">${friend} ↗</span>`;card.onclick=()=>startWrapped(friend);grid.appendChild(card)});
+const particleContainer=document.getElementById("landingParticles");
+for(let i=0;i<22;i++){const particle=document.createElement("div");particle.className="particle";particle.textContent=Math.random()>.5?"✦":"✧";particle.style.left=Math.random()*100+"%";particle.style.animationDelay=Math.random()*8+"s";particle.style.animationDuration=(6+Math.random()*6)+"s";particleContainer.appendChild(particle)}
 </script>
 </body>
 </html>
