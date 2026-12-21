@@ -365,7 +365,7 @@ function restoreLandingTrack(){if(currentAudioMode!=="landing"){setTrack(landing
 function enterExperience(){playAudio();showSelection()}
 function showSelection(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("selection").classList.add("active");restoreLandingTrack()}
 function goHome(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("landing").classList.add("active");restoreLandingTrack()}
-function startWrapped(friend){selectedFriend=friend;currentSlide=0;document.getElementById("currentFriend").textContent=friend+"'S WRAPPED";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("story").classList.add("active");renderSlide()}
+function startWrapped(friend){selectedFriend=friend.toUpperCase();currentSlide=0;document.getElementById("currentFriend").textContent=friend.toUpperCase()+"'S WRAPPED";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("story").classList.add("active");renderSlide()}
 function renderSlide(){
  const p=profiles[selectedFriend],slide=slides[currentSlide],content=document.getElementById("storyContent");
  if(currentSlide===6 && p.musicFile){setTrack(p.musicFile,"friend");if(audio.paused)playAudio()}
